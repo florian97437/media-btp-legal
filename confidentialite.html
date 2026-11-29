@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidentialité — media-btp</title><style>
+:root{--fg:#1b1b1f;--muted:#5c5c66;--line:#e2e2e8;--accent:#0a7d5a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
+main{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:1.9rem;margin:0 0 .2em;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:2em 0 .4em}
+p.lead{color:var(--muted);margin-top:0}
+small,.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+nav a{color:var(--accent);margin-right:1.2em;text-decoration:none}
+a{color:var(--accent)}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.8em 0}
+th,td{border:1px solid var(--line);padding:.5em .6em;text-align:left;vertical-align:top}
+th{background:#fafafc}
+footer{margin-top:3em;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><main><nav><a href="index.html">Présentation</a><a href="confidentialite.html" style=font-weight:600>Confidentialité</a><a href="cgu.html">Conditions d'utilisation</a></nav><hr>
+
+<h1>Politique de confidentialité</h1>
+<p class="lead">Applicable à l'application <strong>media-btp</strong>, éditée par L'Atelier FLOR&amp;A.</p>
+
+<h2>1. Responsable du traitement</h2>
+<p>L'Atelier FLOR&amp;A, micro-entreprise établie à Dijon (France). Contact : <a href="mailto:foian886.fe80@gmail.com">foian886.fe80@gmail.com</a>.</p>
+
+<h2>2. Données traitées</h2>
+<table>
+<tr><th>Donnée</th><th>Origine</th><th>Finalité</th></tr>
+<tr><td>Identifiant du compte TikTok, jeton d'accès et jeton de rafraîchissement</td><td>Autorisation accordée par l'éditeur via TikTok Login Kit</td><td>Publier les vidéos sur le compte de l'éditeur</td></tr>
+<tr><td>Informations publiques du compte (pseudo, photo, niveau de confidentialité disponible)</td><td>API TikTok</td><td>Vérifier les droits de publication avant envoi</td></tr>
+<tr><td>Vidéos, titres, descriptions et hashtags produits par l'outil</td><td>Générés par l'application</td><td>Publication sur le compte de l'éditeur</td></tr>
+<tr><td>Journaux techniques (date, durée, code de retour des appels)</td><td>Fonctionnement de l'application</td><td>Diagnostic et sécurité</td></tr>
+</table>
+
+<h2>3. Ce qui n'est pas traité</h2>
+<ul>
+  <li>Aucune donnée personnelle d'audience (pas d'accès aux spectateurs, aux commentaires ou aux messages).</li>
+  <li>Aucun mot de passe TikTok : l'authentification passe exclusivement par OAuth 2.0.</li>
+  <li>Aucune revente, aucun partage publicitaire, aucun profilage.</li>
+</ul>
+
+<h2>4. Durée de conservation</h2>
+<ul>
+  <li>Jetons TikTok : conservés tant que l'autorisation n'est pas révoquée (jeton d'accès 2 heures, jeton de rafraîchissement 180 jours, renouvelés automatiquement). Suppression immédiate à la révocation.</li>
+  <li>Vidéos et fiches de publication : conservées localement jusqu'à suppression manuelle.</li>
+  <li>Journaux techniques : 90 jours.</li>
+</ul>
+
+<h2>5. Destinataires et sous-traitants</h2>
+<ul>
+  <li><strong>TikTok</strong> — publication du contenu (API Content Posting).</li>
+  <li><strong>ElevenLabs</strong> — synthèse vocale : le texte du script lui est transmis pour produire la voix off.</li>
+  <li><strong>fal.ai</strong> — génération des images d'illustration : une description textuelle de la scène lui est transmise.</li>
+  <li><strong>Cloudflare</strong> — diffusion des pages publiques et accès distant chiffré.</li>
+</ul>
+<p>Aucun sous-traitant ne reçoit de données d'audience. Aucune donnée n'est vendue.</p>
+
+<h2>6. Hébergement</h2>
+<p>L'application et les fichiers produits sont hébergés sur un serveur personnel situé en France. Les présentes pages sont servies par GitHub Pages.</p>
+
+<h2>7. Vos droits</h2>
+<p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Écrivez à <a href="mailto:foian886.fe80@gmail.com">foian886.fe80@gmail.com</a> : réponse sous 30 jours. Vous pouvez également révoquer l'accès de l'application depuis TikTok (<em>Paramètres et confidentialité → Sécurité et autorisations → Gérer les autorisations</em>) et saisir la CNIL.</p>
+
+<h2>8. Sécurité</h2>
+<p>Les jetons sont stockés dans un fichier lisible uniquement par le compte système qui exécute l'application (permissions 600), sur un serveur non exposé publiquement. Les échanges avec TikTok se font exclusivement en HTTPS.</p>
+
+<footer>media-btp — L'Atelier FLOR&amp;A, micro-entreprise · Dijon, France · <a href="mailto:foian886.fe80@gmail.com">foian886.fe80@gmail.com</a><br>
+Dernière mise à jour : 30 novembre 2026.</footer>
+</main></body></html>
