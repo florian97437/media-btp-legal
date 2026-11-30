@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>media-btp — autorisation</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0F14;color:#E2E8F0;
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px}
+.carte{max-width:640px;width:100%;background:#111820;border:1px solid #1F2A36;border-radius:16px;padding:28px}
+h1{margin:0 0 4px;font-size:20px}
+p{margin:0 0 18px;color:#94A3B8;font-size:14px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#64748B;margin:18px 0 6px}
+code{display:block;background:#0B0F14;border:1px solid #1F2A36;border-radius:10px;padding:12px;
+font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#34D399;word-break:break-all}
+button{margin-top:10px;background:#34D399;color:#0B0F14;border:0;border-radius:9px;padding:9px 14px;
+font-weight:600;font-size:13px;cursor:pointer}
+.note{margin-top:20px;font-size:12px;color:#64748B}
+</style></head>
+<body><div class="carte">
+<h1>Autorisation TikTok</h1>
+<p>Cette page affiche le code renvoyé par TikTok. Elle ne l'enregistre nulle part.</p>
+<div id="zone"></div>
+<p class="note">Le code expire en quelques minutes et ne sert qu'une fois.</p>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code'), err = p.get('error'), etat = p.get('state');
+const z = document.getElementById('zone');
+function bloc(titre, val){
+  const l = document.createElement('label'); l.textContent = titre; z.appendChild(l);
+  const c = document.createElement('code'); c.textContent = val; z.appendChild(c);
+  const b = document.createElement('button'); b.textContent = 'Copier';
+  b.onclick = () => navigator.clipboard.writeText(val).then(()=>{ b.textContent='Copié'; });
+  z.appendChild(b);
+}
+if (err) bloc('ERREUR', err + (p.get('error_description') ? ' — ' + p.get('error_description') : ''));
+else if (code) { bloc('CODE D\u2019AUTORISATION', code); if (etat) bloc('STATE', etat); }
+else z.innerHTML = '<p>Aucun code dans l\u2019adresse.</p>';
+</script></body></html>
